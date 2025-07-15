@@ -68,9 +68,7 @@ ifeq ($(CONFIG_WLAN_DRV_BUILD_IN),y)
     endif
 else
     $(warning $(MODULE_NAME) is kernel module)
-    ifeq ($(CONNAC_VER), 1_0)
-#        obj-m += $(MODULE_NAME).o
-    endif
+    obj-m += $(MODULE_NAME).o
 endif
 
 # Wi-Fi character device driver
