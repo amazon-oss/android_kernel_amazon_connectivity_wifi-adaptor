@@ -20,6 +20,10 @@ ifndef TOP
     TOP := $(srctree)/..
 endif
 
+ifeq ($(CONN_COMMON_DIR),)
+$(error CONN_COMMON_DIR is not set)
+endif
+
 # Force build fail on modpost warning
 KBUILD_MODPOST_FAIL_ON_WARNINGS := y
 
@@ -39,8 +43,8 @@ else ifeq ($(CONNAC_VER), 2_0)
     ccflags-y += -DCFG_SUPPORT_CONNAC2X=1
 else
     ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
-    ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/common/common_main/include
-    ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/common/common_main/linux/include
+    ccflags-y += -I$(CONN_COMMON_DIR)/common_main/include
+    ccflags-y += -I$(CONN_COMMON_DIR)/common_main/linux/include
     ccflags-y += -DCFG_ANDORID_CONNINFRA_SUPPORT=0
     ccflags-y += -DCFG_ANDORID_CONNINFRA_COREDUMP_SUPPORT=0
     ccflags-y += -DCFG_SUPPORT_CONNAC1X=1
@@ -48,7 +52,7 @@ endif
 
 ifeq ($(CONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH), y)
     ccflags-y += -DCFG_MTK_CONNSYS_DEDICATED_LOG_PATH
-    ccflags-y += -I$(TOP)/vendor/mediatek/kernel_modules/connectivity/common/debug_utility
+    ccflags-y += -I$(CONN_COMMON_DIR)/debug_utility
 endif
 
 ifeq ($(CONFIG_MTK_CONN_LTE_IDC_SUPPORT),y)
